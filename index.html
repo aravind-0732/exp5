@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counter App - HTML, CSS & JS</title>
+  <style>
+    /* CSS STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f8fafc;
+    }
+
+    /* Header Styling */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 14px;
+      margin-left: 16px;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Counter Card */
+    .card {
+      max-width: 360px;
+      width: 100%;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      background-color: #ffffff;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 22px;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+
+    .display {
+      font-size: 56px;
+      font-weight: 800;
+      color: #2563eb;
+      margin: 16px 0;
+    }
+
+    /* Buttons */
+    .button-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    button {
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background-color: #2563eb;
+      color: #ffffff;
+      transition: opacity 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    button.reset-btn {
+      background-color: #64748b;
+    }
+
+    /* Step Controls */
+    .step-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #475569;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 6px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #0f172a;
+      color: #64748b;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">⚡ CounterApp</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div class="card">
+      <h2 class="title">Interactive Counter</h2>
+      
+      <!-- Counter Display -->
+      <div id="count-display" class="display">0</div>
+
+      <!-- Action Buttons -->
+      <div class="button-group">
+        <button id="decrement-btn">-1</button>
+        <button id="reset-btn" class="reset-btn">Reset</button>
+        <button id="increment-btn">+1</button>
+      </div>
+
+      <!-- Step Controls -->
+      <div class="step-container">
+        <label for="step-input">Step increment:</label>
+        <input id="step-input" type="number" min="1" value="1" />
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Built with Vanilla HTML, CSS & JavaScript</p>
+  </footer>
+
+  <!-- JAVASCRIPT CODE -->
+  <script>
+    // State variables
+    let count = 0;
+    let step = 1;
+
+    // DOM Elements
+    const displayEl = document.getElementById('count-display');
+    const decrementBtn = document.getElementById('decrement-btn');
+    const incrementBtn = document.getElementById('increment-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const stepInput = document.getElementById('step-input');
+
+    // Update UI Function
+    function updateUI() {
+      displayEl.textContent = count;
+      decrementBtn.textContent = `-${step}`;
+      incrementBtn.textContent = `+${step}`;
+    }
+
+    // Event Listeners
+    incrementBtn.addEventListener('click', () => {
+      count += step;
+      updateUI();
+    });
+
+    decrementBtn.addEventListener('click', () => {
+      count -= step;
+      updateUI();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      count = 0;
+      updateUI();
+    });
+
+    stepInput.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      step = isNaN(val) || val < 1 ? 1 : val;
+      updateUI();
+    });
+  </script>
+</body>
+</html>
